@@ -24,12 +24,27 @@ The calculator is pure so it can be tested without HTTP or files. Server-side va
 
 ## Screenshots
 
-Before submission add screenshots of the form, a successful result, a 400 validation page and the API response in Postman. Browser validation can be bypassed with curl to capture the server error page.
+### Calculator form
+
+![Calculator form](screenshots/form.png)
+
+### Calculation result
+
+![Calculation result](screenshots/result.png)
+
+### Server validation error
+
+![HTTP 400 validation response in Postman](screenshots/validation-400.png)
+
+The screenshot shows the server's HTML response and HTTP 400 in Postman. Postman's preview does not load the page's external stylesheet.
+
+### API response in Postman
+
+![API response in Postman](screenshots/postman.png)
 
 ## Submission checklist
 
-- Verify the result in a browser and take the four required screenshots; add them to this README.
-- Include a sample seed record identifying the student as required by the common rules; do not put private information in a public repository without checking its visibility.
+- The sample history record identifies the student. Screenshots show the form, result, validation response and API response.
 - Develop on branch `a1`, make at least six meaningful commits over several days, open a pull request to `main`, merge it, and tag the merge commit `a1-final`.
 - Upload the repository link, tag, and ZIP without `node_modules` to the LMS. Attend the defense and be ready to explain and modify the code.
 - Update AI_USAGE.md truthfully with what you personally reviewed or changed. Do not claim work you did not do.
