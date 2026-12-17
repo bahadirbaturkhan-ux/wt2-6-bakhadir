@@ -1,0 +1,11 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { calculate } = require('../lib/calculator');
+const run = (distance, consumption, fuelPrice, passengers, tolls) => calculate({distance,consumption,fuelPrice,passengers,tolls});
+test('typical journey', () => assert.deepEqual(run(500,8,250,2,1000),{fuelLitres:40,totalCostKzt:11000,costPerPassengerKzt:5500,roundTripCostKzt:22000,category:'one-way trip'}));
+test('second typical journey', () => assert.equal(run(150,6,200,3,300).costPerPassengerKzt,700));
+test('zero distance and tolls', () => assert.equal(run(0,8,200,1,0).totalCostKzt,0));
+test('one passenger pays all', () => assert.equal(run(100,10,200,1,50).costPerPassengerKzt,2050));
+test('return journey doubles one-way costs', () => assert.equal(run(100,10,200,4,50).roundTripCostKzt,4100));
+test('round only after division', () => assert.equal(run(1,1,1,3,0).costPerPassengerKzt,0));
+test('unrounded fuel is used when calculating cost', () => assert.equal(run(1,1,999,1,0).totalCostKzt,9.99));
