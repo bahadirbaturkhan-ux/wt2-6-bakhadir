@@ -1,0 +1,9 @@
+[
+  {
+    "id": "d54e215f-1c27-4ce1-a6d9-9292ae800e89",
+    "input": { "distance": 500, "consumption": 8, "fuelPrice": 250, "passengers": 2, "tolls": 1000 },
+    "result": { "fuelLitres": 40, "totalCostKzt": 11000, "costPerPassengerKzt": 5500, "roundTripCostKzt": 22000, "category": "one-way trip" },
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "seed": { "studentName": "Бахадыр Батырхан", "studentId": "252227", "description": "Sample trip for Assignment 1" }
+  }
+]
