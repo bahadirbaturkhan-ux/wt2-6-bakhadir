@@ -1,0 +1,9 @@
+<%- include('../partials/header', {title:editing?'Edit trip':'New trip'}) %><a href="/trips">All trips</a><h1><%= editing?'Edit trip':'Plan a trip' %></h1>
+<% if(message){ %><p class="error" role="alert"><%= message %></p><% } %>
+<form class="panel fields" method="post" action="<%= action %>">
+<% const labels={title:'Trip title', country:'Destination country', startDate:'Departure',endDate:'Return',budget:'Budget (KZT)',status:'Status'}; for(const [key,rule] of Object.entries(schema.trip)){ %>
+<div><label for="<%= key %>"><%= labels[key] %></label>
+<% if(rule.type==='enum'){ %><select required name="<%= key %>" id="<%= key %>" aria-describedby="hint-<%= key %>"><option value="">Choose…</option><% for(const option of rule.options){ %><option value="<%= option %>" <%= option===values[key]?'selected':'' %>><%= key==='country' ? option+' · '+new Intl.DisplayNames(['en'],{type:'region'}).of(option) : option %></option><% } %></select>
+<% }else{ %><input required name="<%= key %>" id="<%= key %>" type="<%= rule.type==='string'?'text':rule.type %>" value="<%= values[key] ?? '' %>" aria-describedby="hint-<%= key %>" aria-invalid="<%= !!errors[key] %>" <% if(rule.type==='string'){ %> minlength="<%= rule.min %>" maxlength="<%= rule.max %>" <% } if(rule.type==='number'){ %> min="<%= rule.min %>" max="<%= rule.max %>" step="any" <% } if(key==='endDate' && values.startDate){ %> min="<%= values.startDate %>" <% } %>><% } %>
+<small class="error" id="hint-<%= key %>"><%= errors[key] || '' %></small></div><% } %>
+<div><button>Save trip</button> <a href="/trips">Cancel</a></div></form><%- include('../partials/footer') %>

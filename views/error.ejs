@@ -1,0 +1,1 @@
+<%- include('partials/header', {title:'Request error'}) %><p class="eyebrow">HTTP <%= code %></p><h1><%= message %></h1><ul><% for (const [field, error] of Object.entries(details)) { %><li><%= field %> — <%= error %></li><% } %></ul><a href="/trips">Return to trips</a><%- include('partials/footer') %>
