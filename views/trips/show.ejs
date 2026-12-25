@@ -1,0 +1,4 @@
+<%- include('../partials/header',{title:trip.title}) %><a href="/trips">All trips</a><% if(notice){ %><p class="notice" role="status"><%= notice %></p><% } %>
+<p class="eyebrow"><%= trip.country %> · <%= trip.status %></p><h1><%= trip.title %></h1>
+<section class="panel"><dl><% for(const [label,value] of [['Departure',trip.startDate],['Return',trip.endDate],['Budget',trip.budget.toLocaleString('en-US')+' KZT'],['Created',trip.createdAt.slice(0,10)],['Last updated',trip.updatedAt.slice(0,10)]]){ %><dt><%= label %></dt><dd><%= value %></dd><% } %></dl>
+<div class="actions"><a class="button" href="/trips/<%= trip.id %>/edit">Edit trip</a><form method="post" action="/trips/<%= trip.id %>/delete" data-confirm="Delete this trip?"><button class="danger">Delete trip</button></form></div></section><%- include('../partials/footer') %>

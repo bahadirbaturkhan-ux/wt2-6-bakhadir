@@ -1,0 +1,14 @@
+const router = require('express').Router();
+const c = require('../controllers/trips.controller');
+const { validate } = require('../middlewares/validate');
+const { trip, query } = require('../schemas/trips');
+const load = require('../middlewares/load-trip');
+router.get('/', validate(query, 'query'), c.list);
+router.get('/new', c.formContext, c.form);
+router.post('/', c.formContext, validate(trip), c.save);
+router.use('/:id', load);
+router.get('/:id', c.show);
+router.get('/:id/edit', c.formContext, c.form);
+router.post('/:id', c.formContext, validate(trip), c.save);
+router.post('/:id/delete', c.remove);
+module.exports = router;

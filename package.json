@@ -1,1 +1,1 @@
-{"name":"wt2-6-bakhadir","version":"1.0.0","private":true,"scripts":{"start":"node server.js","dev":"node --watch server.js","test":"node --test"},"dependencies":{}}
+{"name":"wt2-6-bakhadir","version":"2.0.0","private":true,"scripts":{"start":"node server.js","dev":"node --watch server.js","test":"node --test --test-concurrency=1"},"dependencies":{"ejs":"^3.1.10","express":"^5.1.0"},"devDependencies":{"supertest":"^7.1.4"}}

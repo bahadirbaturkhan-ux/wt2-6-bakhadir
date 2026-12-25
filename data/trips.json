@@ -1,0 +1,90 @@
+[
+  {
+    "id": "61c4b671-ea41-4aef-85a7-57469a980ca2",
+    "title": "Almaty alpine weekend",
+    "country": "KZ",
+    "startDate": "2027-03-20",
+    "endDate": "2027-03-26",
+    "budget": 84000,
+    "status": "planned",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "0074dccf-12f8-4d48-a869-3d949baada0f",
+    "title": "Tbilisi old town walk",
+    "country": "GE",
+    "startDate": "2027-04-20",
+    "endDate": "2027-04-26",
+    "budget": 198000,
+    "status": "planned",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "89ca1ff6-a911-478e-a355-d2dee7d2d0e2",
+    "title": "Issyk-Kul lakeside route",
+    "country": "KG",
+    "startDate": "2027-06-20",
+    "endDate": "2027-06-26",
+    "budget": 126000,
+    "status": "planned",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "dc34bd18-c3aa-4a6b-98dc-2dc6790a89aa",
+    "title": "Samarkand by train",
+    "country": "UZ",
+    "startDate": "2027-05-20",
+    "endDate": "2027-05-26",
+    "budget": 147000,
+    "status": "planned",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "3d8a65f6-87ea-4842-bc81-f6867aec3663",
+    "title": "Osaka food journal",
+    "country": "JP",
+    "startDate": "2027-09-20",
+    "endDate": "2027-09-26",
+    "budget": 540000,
+    "status": "planned",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "b893f886-4981-49bf-a03f-baacef0a9573",
+    "title": "Istanbul ferry route",
+    "country": "TR",
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-26",
+    "budget": 270000,
+    "status": "ongoing",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "4d1e95a6-56be-42b7-873a-9852caeb4b9e",
+    "title": "Seoul museum circuit",
+    "country": "KR",
+    "startDate": "2026-08-20",
+    "endDate": "2026-08-26",
+    "budget": 410000,
+    "status": "done",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "45c26962-d4b6-40ff-9fc7-ad1262742545",
+    "title": "Бахадыр Батырхан · 252227 · Burabay field trip",
+    "country": "KZ",
+    "startDate": "2026-07-20",
+    "endDate": "2026-07-26",
+    "budget": 45000,
+    "status": "done",
+    "createdAt": "2026-01-10T09:00:00.000Z",
+    "updatedAt": "2026-01-10T09:00:00.000Z"
+  }
+]

@@ -9,12 +9,12 @@ const net = require('node:net');
 test('HTTP routes, persistence, concurrent writes and error handling', async t => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'travel-a1-test-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
-  for (const item of ['server.js', 'lib', 'public']) await fs.cp(path.join(__dirname, '..', item), path.join(dir, item), { recursive: true });
+  // Use the actual Express project and isolate only its mutable history file.
   const socket = net.createServer();
   await new Promise(resolve => socket.listen(0, '127.0.0.1', resolve));
   const port = socket.address().port;
   await new Promise(resolve => socket.close(resolve));
-  const child = spawn(process.execPath, ['server.js'], { cwd: dir, env: { ...process.env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(process.execPath, ['server.js'], { cwd: path.join(__dirname, '..'), env: { ...process.env, PORT: String(port), HISTORY_FILE: path.join(dir, 'data', 'history.json') }, stdio: ['ignore', 'pipe', 'pipe'] });
   t.after(() => child.kill());
   await new Promise((resolve, reject) => { child.stdout.once('data', resolve); child.once('error', reject); child.once('exit', code => reject(new Error(`Server exited ${code}`))); });
   const base = `http://127.0.0.1:${port}`;
